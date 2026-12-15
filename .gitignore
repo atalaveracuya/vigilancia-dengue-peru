@@ -2,8 +2,8 @@
 data/raw/
 data/*.sqlite
 data/ref/
-logs/
-reportes/
+/logs/
+/reportes/
 resumen_pr.md
 __pycache__/
 *.pyc
