@@ -28,7 +28,11 @@ for enf in C.ENFERMEDADES:
     D = V.extraer(carpeta)                   # 2. tablas normalizadas
     fc = V.cargar_bd(D)                      # 3. SQLite, idempotente
     ok, val = V.validar(enf, fc)             # 4. controles automáticos
-    cruce = V.cruzar_pdf(enf, fc)            # 4b. cruce con el PDF semanal publicado
+    try:                                     # 4b. cruce con el PDF semanal publicado
+        cruce = V.cruzar_pdf(enf, fc)
+    except Exception as e:                   # un fallo del cruce no debe impedir el reporte
+        V.log.exception("Cruce con PDF no ejecutado")
+        cruce = (enf, fc, None, None, None, None, None, "NO DISPONIBLE", f"error: {e}")
     salida, dep = reporte.generar(enf, fc)   # 5. HTML + CSV publicable
     resultados[enf] = {"fecha_corte": fc, "validado": ok, "cruce": cruce[7], "reporte": salida, "dep": dep, "validacion": val}
     print(f"{enf}: corte {fc} | validación {'OK' if ok else 'FALLA'} | cruce PDF {cruce[7]} ({cruce[8]}) | {salida}")
