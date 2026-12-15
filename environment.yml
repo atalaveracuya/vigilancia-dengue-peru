@@ -1,0 +1,14 @@
+name: vigilancia
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - spyder
+  - pandas>=2.0
+  - geopandas>=0.14
+  - pyogrio
+  - matplotlib
+  - openpyxl
+  - playwright
+# Después de crear el entorno, instale el navegador UNA vez:
+#   playwright install chromium

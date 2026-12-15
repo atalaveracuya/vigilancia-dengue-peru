@@ -1,0 +1,39 @@
+name: Registrar aprobación humana
+
+# Al fusionar el pull request de un reporte, se sella quién lo aprobó y cuándo.
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  aprobar:
+    if: github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'reporte/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install pandas
+
+      - name: Sellar reportes como aprobados
+        env:
+          APROBADOR: ${{ github.event.pull_request.merged_by.login }}
+          PR: ${{ github.event.pull_request.number }}
+        run: python publicar.py --aprobar "$APROBADOR" "$PR"
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || git commit -m "Aprobación del reporte (PR #${{ github.event.pull_request.number }})"
+          git push

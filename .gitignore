@@ -1,0 +1,11 @@
+# Nunca al repositorio público: datos crudos, base completa, bitácoras
+data/raw/
+data/*.sqlite
+data/ref/
+logs/
+reportes/
+resumen_pr.md
+__pycache__/
+*.pyc
+.spyproject/
+.env

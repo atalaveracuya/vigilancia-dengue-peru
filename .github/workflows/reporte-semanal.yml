@@ -1,0 +1,71 @@
+name: Reporte semanal (dengue y leptospirosis)
+
+on:
+  schedule:
+    - cron: "7 18 * * 2"   # martes 13:07 hora de Lima (UTC-5)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: reporte-semanal
+  cancel-in-progress: false
+
+jobs:
+  reporte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Descargar, validar y cruzar con el PDF del CDC
+        id: pipeline
+        run: |
+          set +e
+          python main.py --auto
+          code=$?
+          echo "codigo=$code" >> "$GITHUB_OUTPUT"
+          # 0 = todo OK; 2 = algún control falló (se publica igual como PR, marcado para revisión)
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
+
+      - name: Preparar sitio público (docs/)
+        id: publicar
+        run: python publicar.py
+
+      - name: Aviso si fallaron controles
+        if: steps.pipeline.outputs.codigo == '2'
+        run: |
+          sed -i '1i > ⚠️ **Uno o más controles internos fallaron.** Revise la sección 7 de cada reporte antes de aprobar.\n' resumen_pr.md
+
+      - name: Abrir pull request para revisión humana
+        if: steps.publicar.outputs.nuevo == 'true'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: reporte/${{ steps.publicar.outputs.corte }}
+          commit-message: "Reporte corte ${{ steps.publicar.outputs.corte }} (pendiente de revisión)"
+          title: "Reporte corte ${{ steps.publicar.outputs.corte }} – pendiente de revisión"
+          body-path: resumen_pr.md
+          labels: reporte-semanal
+          add-paths: |
+            docs/**
+            estado/estado_previo.json
+
+      - name: Guardar bitácora
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitacora-${{ github.run_id }}
+          path: logs/
+          retention-days: 90
