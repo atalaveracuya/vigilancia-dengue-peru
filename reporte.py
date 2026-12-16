@@ -142,7 +142,7 @@ def _anillos(geom):
     return xs, ys
 
 
-def _mapa(g, columna, colores, titulo, sin_dato):
+def _mapa(g, columna, colores, titulo, sin_dato, etiqueta_var="Variación reciente"):
     """Mapa dibujado como polígonos propios (sin mapa base ni servicios externos)."""
     fig = go.Figure()
     for clase, color in list(colores.items()) + [(None, "#e6e6e6")]:
@@ -155,7 +155,7 @@ def _mapa(g, columna, colores, titulo, sin_dato):
         nombre = sin_dato if clase is None else clase
         xs, ys = _anillos(r.geometry)
         texto = (f"<b>{r.nombre}</b><br>Casos: {r.t_casos}<br>Incidencia: {r.t_inc} x100 mil"
-                 f"<br>Variación reciente: {r.t_var}<br>Fallecidos: {r.t_fall}<br>Letalidad: {r.t_let}")
+                 f"<br>{etiqueta_var}: {r.t_var}<br>Fallecidos: {r.t_fall}<br>Letalidad: {r.t_let}")
         fig.add_scatter(x=xs, y=ys, fill="toself", fillcolor=color, mode="lines", line=dict(color="white", width=.8),
                         hoveron="fills", text=texto, hoverinfo="text", name=r.nombre, legendgroup=nombre,
                         showlegend=False)
@@ -164,13 +164,16 @@ def _mapa(g, columna, colores, titulo, sin_dato):
     fig.update_xaxes(visible=False)
     fig.update_yaxes(visible=False, scaleanchor="x", scaleratio=1)
     _base(fig, titulo, 620)
-    fig.update_layout(margin=dict(l=0, r=0, t=50, b=0), hovermode="closest",
+    fig.update_layout(margin=dict(l=0, r=0, t=70, b=0), hovermode="closest",
                       legend=dict(orientation="v", x=0, y=0, xanchor="left", yanchor="bottom",
                                   bgcolor="rgba(255,255,255,.85)", itemclick=False, itemdoubleclick=False))
     return fig
 
 
-def fig_mapas(dep, plotly_js=False):
+def fig_mapas(dep, periodo, plotly_js=False):
+    """periodo = (s0, s1): SE recientes completas; se comparan con las VENTANA SE previas."""
+    s0, s1 = periodo
+    p0, p1 = s0 - C.VENTANA, s0 - 1
     _asegurar_geojson()
     geo = gpd.read_file(C.GEOJSON)
     geo["departamento"] = geo.NOMBDEP.map(norm_dep)
@@ -192,9 +195,14 @@ def fig_mapas(dep, plotly_js=False):
     inc = {"<10": "#fee5d9", "10-99": "#fcae91", "100-499": "#fb6a4a", "500-999": "#de2d26", "≥1000": "#a50f15"}
     ten = {"Baja >25 %": "#1a9850", "Baja 5-25 %": "#91cf60", "Estable ±5 %": "#ffffbf",
            "Sube 5-25 %": "#fc8d59", "Sube >25 %": "#d73027"}
-    f1 = _mapa(g, "clase", inc, "Incidencia acumulada (x100 mil)", "sin dato")
-    f2 = _mapa(g, "tend", ten, "Tendencia reciente de casos", "<10 casos previos (n.c.)")
-    return (f'<div class="mapas"><div>{_div(f1, plotly_js)}</div><div>{_div(f2, False)}</div></div>')
+    f1 = _mapa(g, "clase", inc, "Incidencia acumulada (x100 mil)", "sin dato", f"Variación SE {s0}-{s1}")
+    f2 = _mapa(g, "tend", ten, f"Tendencia reciente de casos<br><span style='font-size:12px;color:#555'>SE {s0}-{s1} frente a SE {p0}-{p1}</span>",
+               "<10 casos previos (n.c.)", f"Variación SE {s0}-{s1} vs. {p0}-{p1}")
+    nota = (f'<p class="nota"><b>Periodo de referencia de la tendencia:</b> casos de las SE {s0}-{s1} (últimas '
+            f'{C.VENTANA} semanas completas) frente a las SE {p0}-{p1} (las {C.VENTANA} semanas anteriores). '
+            f'Se excluyen las {C.SEMANAS_INCOMPLETAS} semanas más recientes por notificación tardía. "n.c." (gris): '
+            f'menos de {C.UMBRAL_CELDA} casos en el periodo anterior, no se calcula.</p>')
+    return (f'<div class="mapas"><div>{_div(f1, plotly_js)}</div><div>{_div(f2, False)}</div></div>{nota}')
 
 
 def fig_departamentos(w, top, plotly_js=False):
@@ -234,7 +242,7 @@ def generar(enf, fc, plotly_js=True):
         if r.casos >= C.UMBRAL_CELDA and r.incidencia >= 2 * nac_inc:
             motivos.append(f"incidencia {r.incidencia:,.0f} (≥2× nacional)")
         if pd.notna(r.variacion_pct) and r.variacion_pct >= 25:
-            motivos.append(f"casos {r.variacion_pct:+.0f} % en SE {s0}-{s1}")
+            motivos.append(f"casos {r.variacion_pct:+.0f} % (SE {s0}-{s1} vs. {s0 - C.VENTANA}-{s0 - 1})")
         if r.casos >= 100 and r.pct_probables >= 60:
             motivos.append(f"{r.pct_probables:.0f} % aún probables")
         if pd.notna(r.letalidad) and r.letalidad >= 2 * float(tot.letalidad or 0) > 0:
@@ -247,7 +255,7 @@ def generar(enf, fc, plotly_js=True):
         "Casos": dep.casos.map(suprimir),
         "% probables": dep.pct_probables.where(dep.casos >= C.UMBRAL_CELDA).map(lambda v: f"{v:.0f} %" if pd.notna(v) else "-"),
         "Incidencia x100 mil": dep.incidencia.map(lambda v: f"{v:,.1f}" if pd.notna(v) else "-"),
-        f"Var. SE {s0}-{s1}": dep.variacion_pct.map(lambda v: f"{v:+.0f} %" if pd.notna(v) else "n.c."),
+        f"Var. SE {s0}-{s1} vs. {s0 - C.VENTANA}-{s0 - 1}": dep.variacion_pct.map(lambda v: f"{v:+.0f} %" if pd.notna(v) else "n.c."),
         "Fallecidos (incl. en inv.)": dep.fallecidos.map(suprimir),
         "Letalidad %": dep.letalidad.map(lambda v: f"{v:.2f}" if pd.notna(v) else "n.c."),
     })
@@ -289,7 +297,7 @@ Procesado: {meta.procesado_en} · Script v{meta.version_script}<br>
 <div class="kpi"><b>{int(tot.fallecidos):,}</b>fallecidos ({int(tot.fall_investigacion)} en investigación)</div>
 <p class="nota">💡 Pase el cursor sobre los gráficos y mapas para ver los datos. Puede acercar (arrastrar), y doble clic para volver.</p>
 <h2>1. Curva nacional</h2>{fig_nacional(X['nac'], enf, plotly_js)}
-<h2>2. Mapas por departamento</h2>{fig_mapas(dep)}
+<h2>2. Mapas por departamento</h2>{fig_mapas(dep, (s0, s1))}
 <h2>3. Alertas para revisión (reglas automáticas; no son conclusiones)</h2>
 <div class="alerta">{'<br>'.join(alertas) or 'Sin alertas.'}</div>
 <h2>4. Departamentos con mayor incidencia</h2>
@@ -303,7 +311,7 @@ Se espera que la base (corte diario, posterior) sea igual o algo mayor que el PD
 "OK" si la diferencia está entre -2 % y +25 %.</p>{tabla_cruce}
 <h2>Notas metodológicas y límites</h2><ul class="nota">
 <li>Casos = confirmados + probables notificados. Las últimas {C.SEMANAS_INCOMPLETAS} SE están incompletas (notificación tardía) y no entran en la tendencia.</li>
-<li>Tendencia: SE {s0}-{s1} frente a las {C.VENTANA} SE previas; "n.c." si hubo menos de {C.UMBRAL_CELDA} casos previos.</li>
+<li>Tendencia: SE {s0}-{s1} frente a las SE {s0 - C.VENTANA}-{s0 - 1}; "n.c." si hubo menos de {C.UMBRAL_CELDA} casos previos.</li>
 <li>Lima = DIRIS Lima Centro, Este, Norte, Sur + Lima Región. Población deducida de casos/incidencia publicadas por el CDC.</li>
 <li>Fallecidos incluye los que están en investigación. La letalidad solo se calcula con ≥{C.UMBRAL_CELDA} fallecidos.</li>
 <li>Celdas con 1 a {C.UMBRAL_CELDA - 1} unidades se muestran como "&lt;{C.UMBRAL_CELDA}". No se publican datos por distrito.</li>
