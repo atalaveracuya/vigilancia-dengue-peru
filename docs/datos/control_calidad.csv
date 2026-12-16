@@ -1,0 +1,19 @@
+enfermedad,fecha_corte,tipo,prueba,resultado,detalle
+dengue,2026-12-15,cruce_pdf,acumulado SE 47,OK,"PDF SE47: 136679 | BD (SE1-47, corte 2026-12-15): 141144 | sha256 d3638e63781b"
+dengue,2026-12-15,interna,acumulado_no_disminuye,OK,2026-12-11: 159624 -> 169682
+dengue,2026-12-15,interna,confirmados+probables=casos,OK,
+dengue,2026-12-15,interna,fallecidos_suma,OK,276 vs 276
+dengue,2026-12-15,interna,matriz_semanal=total,OK,169682 vs 169682
+dengue,2026-12-15,interna,serie_nacional=total,FALLA,169370 vs 169682
+dengue,2026-12-15,interna,sexo=total,OK,169682 vs 169682
+dengue,2026-12-15,interna,sin_negativos,OK,
+dengue,2026-12-15,interna,suma_departamentos=total,OK,169682 vs 169682
+leptospirosis,2026-12-15,cruce_pdf,acumulado SE 46,OK,"PDF SE46: 18743 | BD (SE1-46, corte 2026-12-15): 19106 | sha256 2a64a24ed1ad"
+leptospirosis,2026-12-15,interna,acumulado_no_disminuye,OK,2026-12-11: 21538 -> 22152
+leptospirosis,2026-12-15,interna,confirmados+probables=casos,OK,
+leptospirosis,2026-12-15,interna,fallecidos_suma,OK,96 vs 96
+leptospirosis,2026-12-15,interna,matriz_semanal=total,OK,22152 vs 22152
+leptospirosis,2026-12-15,interna,serie_nacional=total,FALLA,22137 vs 22152
+leptospirosis,2026-12-15,interna,sexo=total,OK,22152 vs 22152
+leptospirosis,2026-12-15,interna,sin_negativos,OK,
+leptospirosis,2026-12-15,interna,suma_departamentos=total,OK,22152 vs 22152
