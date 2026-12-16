@@ -50,6 +50,11 @@ def publicar():
     import vigilancia as V
     REP.mkdir(parents=True, exist_ok=True)
     DAT.mkdir(parents=True, exist_ok=True)
+    js = DOCS / "assets" / "plotly.min.js"
+    if not js.exists():
+        from plotly.offline import get_plotlyjs
+        js.parent.mkdir(parents=True, exist_ok=True)
+        js.write_text(get_plotlyjs(), encoding="utf-8")
     nuevos, resumen = [], []
     with V.conectar() as con:
         cortes = pd.read_sql("SELECT * FROM corte WHERE fuente LIKE 'http%' ORDER BY fecha_corte", con)
@@ -63,7 +68,8 @@ def publicar():
             print(f"{enf}: el corte {fc} ya estaba publicado")
             continue
         destino.mkdir(parents=True, exist_ok=True)
-        salida, dep = reporte.generar(enf, fc)
+        # El sitio comparte una sola copia de la librería de gráficos (docs/assets/plotly.min.js)
+        salida, dep = reporte.generar(enf, fc, plotly_js="../../assets/plotly.min.js")
         shutil.copy(salida, destino / f"reporte_{enf}.html")
         shutil.copy(C.DIR_OUT / f"tabla_departamentos_{enf}_{fc}.csv", destino / f"tabla_departamentos_{enf}.csv")
         nuevos.append((enf, fc))

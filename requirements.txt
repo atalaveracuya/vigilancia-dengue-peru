@@ -1,6 +1,6 @@
 pandas>=2.0
 openpyxl>=3.1
-matplotlib>=3.7
+plotly>=5.20
 geopandas>=0.14
 pyogrio>=0.7
 requests>=2.31

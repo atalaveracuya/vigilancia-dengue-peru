@@ -7,7 +7,7 @@ dependencies:
   - pandas>=2.0
   - geopandas>=0.14
   - pyogrio
-  - matplotlib
+  - plotly
   - openpyxl
   - playwright
 # Después de crear el entorno, instale el navegador UNA vez:
