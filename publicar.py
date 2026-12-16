@@ -81,7 +81,8 @@ def publicar():
             "enfermedad": enf, "fecha_corte": fc, "departamento": dep.departamento,
             "casos": dep.casos.map(_sup), "confirmados": dep.confirmados.map(_sup).where(~cp, f"<{C.UMBRAL_CELDA}*"),
             "probables": dep.probables.map(_sup).where(~cp, f"<{C.UMBRAL_CELDA}*"),
-            "incidencia_100mil": dep.incidencia.round(1).where(~chico), "variacion_pct_3se": dep.variacion_pct,
+            "incidencia_100mil": dep.incidencia.round(1).where(~chico), "casos_3se_previas": dep.casos_previos.map(_sup), "casos_3se_recientes": dep.casos_recientes.map(_sup),
+            "variacion_pct_3se": dep.variacion_pct,
             "fallecidos": dep.fallecidos.map(_sup), "letalidad_pct": dep.letalidad})
         _anexar(DAT / "historico_departamentos.csv", h, ["enfermedad", "fecha_corte", "departamento"])
         with V.conectar() as con:

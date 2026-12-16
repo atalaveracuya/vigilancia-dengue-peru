@@ -254,8 +254,11 @@ def generar(enf, fc, plotly_js=True):
         "Departamento": dep.departamento.str.title(),
         "Casos": dep.casos.map(suprimir),
         "% probables": dep.pct_probables.where(dep.casos >= C.UMBRAL_CELDA).map(lambda v: f"{v:.0f} %" if pd.notna(v) else "-"),
-        "Incidencia x100 mil": dep.incidencia.map(lambda v: f"{v:,.1f}" if pd.notna(v) else "-"),
-        f"Var. SE {s0}-{s1} vs. {s0 - C.VENTANA}-{s0 - 1}": dep.variacion_pct.map(lambda v: f"{v:+.0f} %" if pd.notna(v) else "n.c."),
+        # con <10 casos la incidencia permitiría recalcular la cifra suprimida
+        "Incidencia x100 mil": dep.incidencia.where(dep.casos >= C.UMBRAL_CELDA).map(lambda v: f"{v:,.1f}" if pd.notna(v) else "-"),
+        f"Casos SE {s0 - C.VENTANA}-{s0 - 1}": dep.casos_previos.map(suprimir),
+        f"Casos SE {s0}-{s1}": dep.casos_recientes.map(suprimir),
+        "Var. %": dep.variacion_pct.map(lambda v: f"{v:+.0f} %" if pd.notna(v) else "n.c."),
         "Fallecidos (incl. en inv.)": dep.fallecidos.map(suprimir),
         "Letalidad %": dep.letalidad.map(lambda v: f"{v:.2f}" if pd.notna(v) else "n.c."),
     })
@@ -302,7 +305,10 @@ Procesado: {meta.procesado_en} · Script v{meta.version_script}<br>
 <div class="alerta">{'<br>'.join(alertas) or 'Sin alertas.'}</div>
 <h2>4. Departamentos con mayor incidencia</h2>
 {fig_departamentos(w, dep.departamento.head(6).tolist())}
-<h2>5. Tabla por departamento</h2>{pub.to_html(index=False)}
+<h2>5. Tabla por departamento</h2>
+<p class="nota">Var. % = (casos SE {s0}-{s1} − casos SE {s0 - C.VENTANA}-{s0 - 1}) ÷ casos SE {s0 - C.VENTANA}-{s0 - 1} × 100.
+Se usan las últimas {C.VENTANA} semanas completas; "n.c." si el periodo anterior tuvo menos de {C.UMBRAL_CELDA} casos.</p>
+{pub.to_html(index=False)}
 <h2>6. Curso de vida y sexo (nacional)</h2>{cvs_pub.to_html(index=False, classes="izq")}
 <h2>7. Control de calidad</h2>
 <p><b>7.1 Consistencia interna</b> (las tablas del tablero cuadran entre sí)</p>{tabla_val}
