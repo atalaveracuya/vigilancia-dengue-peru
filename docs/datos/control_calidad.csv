@@ -8,6 +8,15 @@ dengue,2026-12-15,interna,serie_nacional=total,FALLA,169370 vs 169682
 dengue,2026-12-15,interna,sexo=total,OK,169682 vs 169682
 dengue,2026-12-15,interna,sin_negativos,OK,
 dengue,2026-12-15,interna,suma_departamentos=total,OK,169682 vs 169682
+dengue,2026-12-22,cruce_pdf,acumulado SE 49,OK,"PDF SE49: 170988 | BD (SE1-49, corte 2026-12-22): 178159 | sha256 3535d77e6cc6"
+dengue,2026-12-22,interna,acumulado_no_disminuye,OK,2026-12-15: 169682 -> 191906
+dengue,2026-12-22,interna,confirmados+probables=casos,OK,
+dengue,2026-12-22,interna,fallecidos_suma,OK,357 vs 357
+dengue,2026-12-22,interna,matriz_semanal=total,OK,191906 vs 191906
+dengue,2026-12-22,interna,serie_nacional=total,OK,191906 vs 191906
+dengue,2026-12-22,interna,sexo=total,OK,191906 vs 191906
+dengue,2026-12-22,interna,sin_negativos,OK,
+dengue,2026-12-22,interna,suma_departamentos=total,OK,191906 vs 191906
 leptospirosis,2026-12-15,cruce_pdf,acumulado SE 46,OK,"PDF SE46: 18743 | BD (SE1-46, corte 2026-12-15): 19106 | sha256 2a64a24ed1ad"
 leptospirosis,2026-12-15,interna,acumulado_no_disminuye,OK,2026-12-11: 21538 -> 22152
 leptospirosis,2026-12-15,interna,confirmados+probables=casos,OK,
@@ -17,3 +26,12 @@ leptospirosis,2026-12-15,interna,serie_nacional=total,FALLA,22137 vs 22152
 leptospirosis,2026-12-15,interna,sexo=total,OK,22152 vs 22152
 leptospirosis,2026-12-15,interna,sin_negativos,OK,
 leptospirosis,2026-12-15,interna,suma_departamentos=total,OK,22152 vs 22152
+leptospirosis,2026-12-22,cruce_pdf,acumulado SE 48,OK,"PDF SE48: 21214 | BD (SE1-48, corte 2026-12-22): 21684 | sha256 37c1927d5a6c"
+leptospirosis,2026-12-22,interna,acumulado_no_disminuye,OK,2026-12-15: 22152 -> 23836
+leptospirosis,2026-12-22,interna,confirmados+probables=casos,OK,
+leptospirosis,2026-12-22,interna,fallecidos_suma,OK,103 vs 103
+leptospirosis,2026-12-22,interna,matriz_semanal=total,OK,23836 vs 23836
+leptospirosis,2026-12-22,interna,serie_nacional=total,OK,23836 vs 23836
+leptospirosis,2026-12-22,interna,sexo=total,OK,23836 vs 23836
+leptospirosis,2026-12-22,interna,sin_negativos,OK,
+leptospirosis,2026-12-22,interna,suma_departamentos=total,OK,23836 vs 23836
