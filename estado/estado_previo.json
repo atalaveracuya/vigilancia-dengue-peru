@@ -1,125 +1,131 @@
 {
  "dengue": {
-  "fecha_corte": "2026-12-15",
+  "fecha_corte": "2026-12-29",
   "depto_resumen": [
    {
     "departamento": "AMAZONAS",
-    "casos": 3813.0,
+    "casos": 4165.0,
     "fallecidos": null,
-    "poblacion": 437466.0
+    "poblacion": 437468.0
    },
    {
     "departamento": "ANCASH",
-    "casos": 7139.0,
-    "fallecidos": 20.0,
-    "poblacion": 1201427.0
+    "casos": 10176.0,
+    "fallecidos": 36.0,
+    "poblacion": 1201417.0
    },
    {
     "departamento": "APURIMAC",
-    "casos": 25.0,
+    "casos": 28.0,
     "fallecidos": 0.0,
-    "poblacion": 419463.0
+    "poblacion": 419790.0
    },
    {
     "departamento": "AREQUIPA",
-    "casos": 13.0,
+    "casos": 31.0,
     "fallecidos": 0.0,
-    "poblacion": 1645570.0
+    "poblacion": 1657754.0
    },
    {
     "departamento": "AYACUCHO",
-    "casos": 100.0,
+    "casos": 110.0,
     "fallecidos": 0.0,
-    "poblacion": 664894.0
+    "poblacion": 664653.0
    },
    {
     "departamento": "CAJAMARCA",
-    "casos": 1538.0,
+    "casos": 1741.0,
     "fallecidos": 0.0,
-    "poblacion": 1444674.0
+    "poblacion": 1444693.0
    },
    {
     "departamento": "CALLAO",
-    "casos": 1100.0,
+    "casos": 1673.0,
     "fallecidos": null,
-    "poblacion": 1239157.0
+    "poblacion": 1239167.0
    },
    {
     "departamento": "CUSCO",
-    "casos": 1045.0,
+    "casos": 1164.0,
     "fallecidos": null,
-    "poblacion": 1400429.0
+    "poblacion": 1400553.0
    },
    {
     "departamento": "DIRIS LIMA CENTRO",
-    "casos": 3570.0,
+    "casos": 5744.0,
     "fallecidos": null,
-    "poblacion": 2939239.0
+    "poblacion": 2939160.0
    },
    {
     "departamento": "DIRIS LIMA ESTE",
-    "casos": 1004.0,
-    "fallecidos": 0.0,
-    "poblacion": 1793498.0
+    "casos": 1714.0,
+    "fallecidos": null,
+    "poblacion": 1793450.0
    },
    {
     "departamento": "DIRIS LIMA NORTE",
-    "casos": 10810.0,
-    "fallecidos": 12.0,
-    "poblacion": 3233816.0
+    "casos": 16577.0,
+    "fallecidos": 28.0,
+    "poblacion": 3233842.0
    },
    {
     "departamento": "DIRIS LIMA SUR",
-    "casos": 5622.0,
-    "fallecidos": null,
-    "poblacion": 2591858.0
+    "casos": 10264.0,
+    "fallecidos": 11.0,
+    "poblacion": 2591919.0
+   },
+   {
+    "departamento": "HUANCAVELICA",
+    "casos": null,
+    "fallecidos": 0.0,
+    "poblacion": 317460.0
    },
    {
     "departamento": "HUANUCO",
-    "casos": 2449.0,
+    "casos": 2603.0,
     "fallecidos": null,
-    "poblacion": 738385.0
+    "poblacion": 738377.0
    },
    {
     "departamento": "ICA",
-    "casos": 1752.0,
+    "casos": 2872.0,
     "fallecidos": null,
-    "poblacion": 1093428.0
+    "poblacion": 1093429.0
    },
    {
     "departamento": "JUNIN",
-    "casos": 3157.0,
+    "casos": 3838.0,
     "fallecidos": null,
-    "poblacion": 1375899.0
+    "poblacion": 1375923.0
    },
    {
     "departamento": "LA LIBERTAD",
-    "casos": 34252.0,
-    "fallecidos": 43.0,
-    "poblacion": 2170678.0
+    "casos": 41462.0,
+    "fallecidos": 85.0,
+    "poblacion": 2170672.0
    },
    {
     "departamento": "LAMBAYEQUE",
-    "casos": 30129.0,
-    "fallecidos": 85.0,
-    "poblacion": 1383645.0
+    "casos": 35970.0,
+    "fallecidos": 179.0,
+    "poblacion": 1383642.0
    },
    {
     "departamento": "LIMA REGION",
-    "casos": 1305.0,
+    "casos": 2142.0,
     "fallecidos": null,
-    "poblacion": 1032764.0
+    "poblacion": 1032787.0
    },
    {
     "departamento": "LORETO",
-    "casos": 6541.0,
+    "casos": 7407.0,
     "fallecidos": null,
-    "poblacion": 1068093.0
+    "poblacion": 1068107.0
    },
    {
     "departamento": "MADRE DE DIOS",
-    "casos": 3992.0,
-    "fallecidos": 16.0,
+    "casos": 4503.0,
+    "fallecidos": 15.0,
     "poblacion": 212875.0
    },
    {
@@ -130,234 +136,234 @@
    },
    {
     "departamento": "PASCO",
-    "casos": 1606.0,
+    "casos": 1723.0,
     "fallecidos": null,
-    "poblacion": 264145.0
+    "poblacion": 264142.0
    },
    {
     "departamento": "PIURA",
-    "casos": 26130.0,
-    "fallecidos": 30.0,
-    "poblacion": 2194931.0
+    "casos": 30659.0,
+    "fallecidos": 51.0,
+    "poblacion": 2194930.0
    },
    {
     "departamento": "PUNO",
-    "casos": 69.0,
+    "casos": 47.0,
     "fallecidos": 0.0,
-    "poblacion": 1202091.0
+    "poblacion": 1202046.0
    },
    {
     "departamento": "SAN MARTIN",
-    "casos": 12514.0,
-    "fallecidos": 21.0,
-    "poblacion": 958076.0
+    "casos": 13481.0,
+    "fallecidos": 23.0,
+    "poblacion": 958077.0
    },
    {
     "departamento": "TACNA",
     "casos": null,
     "fallecidos": 0.0,
-    "poblacion": 408163.0
+    "poblacion": 400000.0
    },
    {
     "departamento": "TOTAL",
-    "casos": 169682.0,
-    "fallecidos": 276.0,
-    "poblacion": 34643827.0
+    "casos": 211492.0,
+    "fallecidos": 499.0,
+    "poblacion": 34644127.0
    },
    {
     "departamento": "TUMBES",
-    "casos": 4172.0,
+    "casos": 5054.0,
     "fallecidos": null,
     "poblacion": 335364.0
    },
    {
     "departamento": "UCAYALI",
-    "casos": 5832.0,
+    "casos": 6340.0,
     "fallecidos": null,
-    "poblacion": 660132.0
+    "poblacion": 660135.0
    }
   ]
  },
  "leptospirosis": {
-  "fecha_corte": "2026-12-15",
+  "fecha_corte": "2026-12-29",
   "depto_resumen": [
    {
     "departamento": "AMAZONAS",
-    "casos": 510.0,
+    "casos": 609.0,
     "fallecidos": null,
-    "poblacion": 437468.0
+    "poblacion": 437469.0
    },
    {
     "departamento": "ANCASH",
-    "casos": 151.0,
+    "casos": 170.0,
     "fallecidos": null,
-    "poblacion": 1201273.0
+    "poblacion": 1201413.0
    },
    {
     "departamento": "APURIMAC",
-    "casos": 60.0,
+    "casos": 91.0,
     "fallecidos": null,
-    "poblacion": 419874.0
+    "poblacion": 419742.0
    },
    {
     "departamento": "AREQUIPA",
-    "casos": 10.0,
+    "casos": 11.0,
     "fallecidos": 0.0,
     "poblacion": 1666667.0
    },
    {
     "departamento": "AYACUCHO",
-    "casos": 1247.0,
+    "casos": 1389.0,
     "fallecidos": null,
-    "poblacion": 664783.0
+    "poblacion": 664784.0
    },
    {
     "departamento": "CAJAMARCA",
-    "casos": 545.0,
+    "casos": 623.0,
     "fallecidos": null,
-    "poblacion": 1444857.0
+    "poblacion": 1444805.0
    },
    {
     "departamento": "CALLAO",
-    "casos": 56.0,
+    "casos": 65.0,
     "fallecidos": null,
-    "poblacion": 1238938.0
+    "poblacion": 1238095.0
    },
    {
     "departamento": "CUSCO",
-    "casos": 403.0,
+    "casos": 532.0,
     "fallecidos": null,
-    "poblacion": 1400278.0
+    "poblacion": 1400369.0
    },
    {
     "departamento": "DIRIS LIMA CENTRO",
-    "casos": 100.0,
-    "fallecidos": 13.0,
-    "poblacion": 2941176.0
+    "casos": 137.0,
+    "fallecidos": 14.0,
+    "poblacion": 2939914.0
    },
    {
     "departamento": "DIRIS LIMA ESTE",
-    "casos": 95.0,
+    "casos": 105.0,
     "fallecidos": null,
-    "poblacion": 1792453.0
+    "poblacion": 1794872.0
    },
    {
     "departamento": "DIRIS LIMA NORTE",
-    "casos": 89.0,
+    "casos": 102.0,
     "fallecidos": null,
-    "poblacion": 3236364.0
+    "poblacion": 3238095.0
    },
    {
     "departamento": "DIRIS LIMA SUR",
-    "casos": 87.0,
+    "casos": 125.0,
     "fallecidos": null,
-    "poblacion": 2589286.0
+    "poblacion": 2593361.0
    },
    {
     "departamento": "HUANCAVELICA",
-    "casos": null,
+    "casos": 13.0,
     "fallecidos": 0.0,
-    "poblacion": 319149.0
+    "poblacion": 318627.0
    },
    {
     "departamento": "HUANUCO",
-    "casos": 498.0,
+    "casos": 603.0,
     "fallecidos": null,
-    "poblacion": 738434.0
+    "poblacion": 738428.0
    },
    {
     "departamento": "ICA",
-    "casos": 184.0,
+    "casos": 231.0,
     "fallecidos": null,
-    "poblacion": 1093286.0
+    "poblacion": 1093232.0
    },
    {
     "departamento": "JUNIN",
-    "casos": 215.0,
+    "casos": 302.0,
     "fallecidos": null,
-    "poblacion": 1375560.0
+    "poblacion": 1375854.0
    },
    {
     "departamento": "LA LIBERTAD",
-    "casos": 251.0,
+    "casos": 287.0,
     "fallecidos": null,
-    "poblacion": 2171280.0
+    "poblacion": 2170953.0
    },
    {
     "departamento": "LAMBAYEQUE",
-    "casos": 1981.0,
+    "casos": 2034.0,
     "fallecidos": null,
-    "poblacion": 1383670.0
+    "poblacion": 1383673.0
    },
    {
     "departamento": "LIMA REGION",
-    "casos": 84.0,
+    "casos": 87.0,
     "fallecidos": null,
-    "poblacion": 1033210.0
+    "poblacion": 1033254.0
    },
    {
     "departamento": "LORETO",
-    "casos": 5611.0,
+    "casos": 6084.0,
     "fallecidos": null,
-    "poblacion": 1068091.0
+    "poblacion": 1068099.0
    },
    {
     "departamento": "MADRE DE DIOS",
-    "casos": 1815.0,
+    "casos": 2150.0,
     "fallecidos": null,
     "poblacion": 212876.0
    },
    {
     "departamento": "MOQUEGUA",
-    "casos": null,
+    "casos": 10.0,
     "fallecidos": 0.0,
-    "poblacion": 205479.0
+    "poblacion": 205339.0
    },
    {
     "departamento": "PASCO",
-    "casos": 126.0,
+    "casos": 143.0,
     "fallecidos": null,
-    "poblacion": 264151.0
+    "poblacion": 264130.0
    },
    {
     "departamento": "PIURA",
-    "casos": 4332.0,
+    "casos": 5194.0,
     "fallecidos": 17.0,
-    "poblacion": 2194974.0
+    "poblacion": 2194895.0
    },
    {
     "departamento": "PUNO",
-    "casos": 19.0,
+    "casos": 16.0,
     "fallecidos": 0.0,
-    "poblacion": 1202532.0
+    "poblacion": 1203008.0
    },
    {
     "departamento": "SAN MARTIN",
-    "casos": 1071.0,
+    "casos": 1107.0,
     "fallecidos": null,
-    "poblacion": 958046.0
+    "poblacion": 958110.0
    },
    {
     "departamento": "TACNA",
-    "casos": 10.0,
+    "casos": 14.0,
     "fallecidos": 0.0,
-    "poblacion": 406504.0
+    "poblacion": 405797.0
    },
    {
     "departamento": "TOTAL",
-    "casos": 22152.0,
-    "fallecidos": 96.0,
-    "poblacion": 34644980.0
+    "casos": 25264.0,
+    "fallecidos": 107.0,
+    "poblacion": 34646188.0
    },
    {
     "departamento": "TUMBES",
-    "casos": 1197.0,
+    "casos": 1441.0,
     "fallecidos": null,
-    "poblacion": 335360.0
+    "poblacion": 335366.0
    },
    {
     "departamento": "UCAYALI",
-    "casos": 1387.0,
+    "casos": 1589.0,
     "fallecidos": null,
     "poblacion": 660130.0
    }
